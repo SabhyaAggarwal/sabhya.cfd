@@ -146,7 +146,11 @@
     const r = canvas.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * sim.N + 1, ((e.clientY - r.top) / r.height) * sim.M + 1];
   }
-  canvas.addEventListener("pointerdown", (e) => { pressed = true; colour ^= 1; last = toGrid(e); });
+  let stirred = false;
+  canvas.addEventListener("pointerdown", (e) => {
+    pressed = true; colour ^= 1; last = toGrid(e);
+    if (!stirred) { stirred = true; window.sa && sa("stir"); }
+  });
   addEventListener("pointerup", () => { pressed = false; });
   canvas.addEventListener("pointerleave", () => { last = null; });
   canvas.addEventListener("pointermove", (e) => {
@@ -162,6 +166,7 @@
   // controls
   document.querySelectorAll("[data-field]").forEach((btn) => btn.addEventListener("click", () => {
     field = btn.dataset.field;
+    window.sa && sa("field", { f: field });
     document.querySelectorAll("[data-field]").forEach((b) => b.setAttribute("aria-checked", b === btn));
     if (paused) draw();
   }));

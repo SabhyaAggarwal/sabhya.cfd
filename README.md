@@ -38,3 +38,5 @@ docker run --rm -p 8080:8080 sabhya.cfd
 ## Deployment
 
 Runs on Orchard (project sabhya.me, deployment `sabhya.cfd`), auto-deploying `main`. Until the domain is connected it's served at https://sabhya.me/sabhya.cfd/ ; nginx strips that prefix, and the page uses relative asset paths so it works at both places.
+
+Visits are counted by the same private analytics as sabhya.me (`site/a.js` → stats.apps.sabhya.me), shown on one combined dashboard with a per-site filter. `?notrack=1` stops counting your own visits.
