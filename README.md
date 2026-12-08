@@ -1,0 +1,38 @@
+# sabhya.cfd
+
+A wind tunnel with my name in it. The home page runs a live 2D fluid simulation (Stam's stable fluids) with the letters SABHYA as solid walls. Air comes in on the left and sheds vortices off the letters. Move or drag to stir it, switch between smoke, speed and vorticity, and change the inlet speed. Below it, the rest of the site is written up as a technical report.
+
+The residual in the corner is real: it's the RMS error left in each pressure solve.
+
+Plain HTML, CSS and JavaScript. No build step, no framework.
+
+## Develop
+
+```bash
+cd site
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080.
+
+## Edit content
+
+What the site says about me lives in [`site/data.js`](site/data.js) (the same content as sabhya.me's `src/data.ts`).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `site/fluid.js` | The solver: advection, pressure projection with solid cells, vorticity confinement |
+| `site/main.js` | Canvas rendering, colour maps, pointer stirring, HUD, and the report sections |
+| `site/data.js` | Profile, projects and the smaller "bench" list |
+| `Dockerfile`, `nginx.conf` | Production image: nginx serving `site/` on port 8080, `/healthz` for health checks |
+
+## Run the container
+
+```bash
+docker build -t sabhya.cfd .
+docker run --rm -p 8080:8080 sabhya.cfd
+```
+
+Not deployed yet.

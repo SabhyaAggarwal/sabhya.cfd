@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sabhya.cfd — a wind tunnel with my name in it</title>
+<meta name="description" content="Sabhya Aggarwal, run through a live fluid simulation. Stir the flow, then read the report: PCBs, keyboards and software from Delhi.">
+<link rel="canonical" href="https://sabhya.cfd/">
+<meta property="og:title" content="sabhya.cfd">
+<meta property="og:description" content="A live wind tunnel with my name as the obstacle. Stir it.">
+<meta property="og:url" content="https://sabhya.cfd/">
+<meta name="theme-color" content="#0a0e16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="tunnel" id="tunnel">
+  <canvas id="flow" aria-label="Live fluid simulation: air flowing left to right past the letters SABHYA. Move or drag to stir it."></canvas>
+
+  <div class="hud hud-tl">
+    <h1>sabhya<span>.cfd</span></h1>
+    <p>case <b>wind_tunnel_01</b> · obstacle <b>"SABHYA"</b><br>2D incompressible, stable-fluids solver, running in your browser</p>
+  </div>
+
+  <dl class="hud hud-tr" aria-live="off">
+    <div><dt>grid</dt><dd id="s-grid">—</dd></div>
+    <div><dt>step</dt><dd id="s-step">0</dd></div>
+    <div><dt>p residual</dt><dd id="s-res">—</dd></div>
+    <div><dt>fps</dt><dd id="s-fps">—</dd></div>
+    <svg id="spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  </dl>
+
+  <div class="hud hud-b">
+    <div class="seg" role="radiogroup" aria-label="Field to show">
+      <button role="radio" aria-checked="true" data-field="dye">smoke</button>
+      <button role="radio" aria-checked="false" data-field="speed">|u|</button>
+      <button role="radio" aria-checked="false" data-field="curl">vorticity</button>
+    </div>
+    <label class="slider">inlet U <input id="inlet" type="range" min="0" max="2.4" step="0.05" value="1.1"></label>
+    <button id="pause" class="ghost">pause</button>
+    <button id="reset" class="ghost">reset</button>
+  </div>
+
+  <a class="scroll" href="#report">read the report ↓</a>
+</header>
+
+<main id="report" class="paper">
+  <section class="titleblock">
+    <div>
+      <p class="kicker">Technical report · rev. 2026-12</p>
+      <h2>Flow characterisation of <em>Sabhya Aggarwal</em></h2>
+      <p class="lede" id="tagline"></p>
+    </div>
+    <table class="tb">
+      <tr><th>Subject</th><td>Sabhya Aggarwal</td></tr>
+      <tr><th>Location</th><td id="loc"></td></tr>
+      <tr><th>Medium</th><td>KiCad, TypeScript, Go, Swift</td></tr>
+      <tr><th>Status</th><td>Unsteady, mostly laminar</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h3><span>1</span> Problem setup</h3>
+    <div class="cols" id="about"></div>
+    <p class="note">Fig. 0 (above) is not a picture. It's a real Navier–Stokes solver with the letters of my name painted in as solid walls. The residual in the corner is the real error left in each pressure solve.</p>
+  </section>
+
+  <section>
+    <h3><span>2</span> Results</h3>
+    <ol class="results" id="projects"></ol>
+  </section>
+
+  <section>
+    <h3><span>3</span> Secondary flows</h3>
+    <ul class="minor" id="more"></ul>
+  </section>
+
+  <section>
+    <h3><span>4</span> Boundary conditions</h3>
+    <div class="bc">
+      <p>Inlet: <a href="https://github.com/SabhyaAggarwal">github.com/SabhyaAggarwal</a>. Issues and pull requests welcome.</p>
+      <p>Outlet: the Hack Club Slack, most days.</p>
+      <p>Neighbouring domains: <a href="https://sabhya.me">sabhya.me</a> (drive a car round a PCB) · <a href="https://sabhya.ai">sabhya.ai</a> · <a href="https://sabhya.vip">sabhya.vip</a> · <a href="https://sabhya.host">sabhya.host</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Solution converged to within tolerance. Probably.</p>
+    <p class="stack" id="stack"></p>
+  </footer>
+</main>
+
+<script src="/data.js"></script>
+<script src="/fluid.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
