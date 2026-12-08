@@ -35,4 +35,6 @@ docker build -t sabhya.cfd .
 docker run --rm -p 8080:8080 sabhya.cfd
 ```
 
-Not deployed yet.
+## Deployment
+
+Runs on Orchard (project sabhya.me, deployment `sabhya.cfd`), auto-deploying `main`. Until the domain is connected it's served at https://sabhya.me/sabhya.cfd/ ; nginx strips that prefix, and the page uses relative asset paths so it works at both places.
